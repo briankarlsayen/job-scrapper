@@ -45,9 +45,9 @@ def weighted_score(matched, input_skills, skill_to_category, skill_weights):
     return round(matched_weight / max_weight, 3)
 
 def rank_jobs_by_skills(df, input_skills) -> list:
-    lookup = load_normalizer('normalize_skills.json')
-    skill_to_category = load_skill_categories('skills.json')
-    skill_weights = load_skill_weights('skill_weight.json')
+    lookup = load_normalizer('./constants/normalize_skills.json')
+    skill_to_category = load_skill_categories('./constants/skills.json')
+    skill_weights = load_skill_weights('./constants/skill_weight.json')
 
     input_set = set([normalize_skill(s, lookup) for s in input_skills])
     ranked_jobs = []

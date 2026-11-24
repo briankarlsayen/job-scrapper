@@ -1,20 +1,34 @@
-from typing import List
+from typing import List, Literal
 import spacy
 from spacy.matcher import PhraseMatcher
 import json
 import re
 from pathlib import Path
 import sys
-from datetime import datetime, date
+from datetime import datetime
 import os
-import logging
 from config import BASE_DIR, SHOW_LOGS, SEND_LOGS
-from telegram_bot import send_bot_message
+from utils.telegram_bot import send_bot_message
+from constants.constant import BULLET_CHARS
+import pandas as pd
+from utils.get_env import get_env
+
+CONFIG = get_env()
+
+def separate_pascal_case(paragraph: str, exclude_words: list[str]) -> str:
+    excluded = {word.lower() for word in exclude_words}
+    def process_word(match):
+        word = match.group()
+        if word.lower() in excluded:
+            return word
+        word = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', word)
+        word = re.sub(r'(?<=[A-Z])(?=[A-Z][a-z])', ' ', word)
+        return word
+    return re.sub(r'\b\w+\b', process_word, paragraph)
+
 
 def add_space_around_slash(text: str) -> str:
-    pascal_case_space = re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', text) if re.match(r'^[a-z]', text) else text
-    # pascal_case_space.replace("/", " / ")
-    return re.sub(r"\s*/\s*", " / ", pascal_case_space)
+    return re.sub(r"\s*/\s*", " / ", text)
 
 def insert_spaces_with_skills(text: str, skills: List[str]) -> str:
     fixed = text
@@ -34,30 +48,36 @@ def save_to_textfile(filename: str, content: str, mode: str = "w") -> None:
         print(f"❌ Error saving file {filename}: {e}")
 
 def skill_extraction(content: str) -> List[str]:
-    # Load skills from JSON
-    with open("skills.json", "r") as f:
+    with open("./constants/skills.json", "r") as f:
         skills_dict = json.load(f)
-    with open("normalize_skills.json", "r") as f:
+    with open("./constants/normalize_skills.json", "r") as f:
         normalize_skills_dict = json.load(f)
         
     skills = [skill for category in skills_dict.values() for skill in category]
 
     cleaned_content = add_space_around_slash(content)
+    cleaned_content = separate_pascal_case(cleaned_content, skills)
     cleaned_content = insert_spaces_with_skills(cleaned_content, skills)
 
     nlp = spacy.load("en_core_web_sm")
     matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
-
-    special_skills = {"C", "C++", "C#", "Go", "S3",} 
-    # Add patterns with token boundaries (skip 1–2 letter skills except special_skills)
-    valid_skills = [s for s in skills if len(s) > 2 or s in special_skills]
+    valid_skills = [s for s in skills]
     patterns = [nlp.make_doc(skill) for skill in valid_skills]
     matcher.add("SKILL", patterns)
     doc = nlp(cleaned_content)
     matches = matcher(doc)
-    extracted_spans = [doc[start:end] for _, start, end in matches]
+
+    # prevent shorter skills from matching inside longer skills
+    matches = sorted(matches, key=lambda x: (x[1], -(x[2] - x[1])))
+    extracted_spans = []
+    last_end = -1
+    for _, start, end in matches:
+        if start >= last_end:
+            extracted_spans.append(doc[start:end])
+            last_end = end
+    
     extracted_texts = [span.text.strip() for span in extracted_spans]
-    cleaned_skills = []
+    cleaned_skills = []    
 
     def validate_php(text: str) -> bool:
         if "salary" in text or "bonus" in text:
@@ -105,18 +125,6 @@ def skill_extraction(content: str) -> List[str]:
             ):
                 continue
 
-        if text.lower() == "java":
-            # If it's followed by "script", skip it
-            if span.end < len(doc) and doc[span.end].text.lower().startswith("script"):
-                continue
-            else:
-                cleaned_skills.append(text)  # ✅ safe to add
-                continue
-
-        # 2. Prevent substring duplicates (C inside C#, C inside C++)
-        if any(text != other and text in other for other in extracted_texts):
-            continue
-
         if text.upper() == "PHP":
             sentence = span.sent.text.lower()   # full sentence containing PHP
             if validate_php(sentence):
@@ -135,7 +143,7 @@ def skill_extraction(content: str) -> List[str]:
     
     lowercase_skills = [s.lower() for s in normalize_array(cleaned_skills, normalize_skills_dict)]
 
-    return list(set(lowercase_skills))
+    return sorted(set(lowercase_skills))
 
 def validate_job_title(title: str) -> bool:
     invalid_keywords = ["devops",  "servicenow", "qa", "quality assurance", "data", "solution", "shopify",  "salesforce", "japanese", "microsoft", "cloud", "automation", 
@@ -173,24 +181,6 @@ def logger(log_message="", file_path=Path(__file__).parent):
     log(log_message, log_file)
 
 
-def linkedin_log(message, print_log=True):
-    return
-    today = date.today()
-    formatted_date = today.strftime("%Y_%m_%d")
-    folder_path = f"logs/linkedin"
-    os.makedirs(folder_path, exist_ok=True)
-
-    text_file_path = os.path.join(folder_path, f"{formatted_date}.log")
-
-    logging.basicConfig(
-        filename=text_file_path,
-        level=logging.INFO,
-        format="%(asctime)s - %(message)s",
-    )
-    logging.info(message)
-    
-    if print_log:
-        print(message)
 
 def format_time(seconds: float) -> str:
     if seconds < 60:
@@ -214,12 +204,13 @@ def safe_remove(file_path: str | None):
         os.remove(file_path)
 
 def log_json(
-    log_dir: str, # main | linkedin | jobstreet
+    log_dir: Literal["main", "linkedin", "jobstreet"],
     message: str,
-    level: str = "info", # error | info | warning
+    level: Literal["info", "error", "warning"] = "info",
     **extra
 ):
     dir_path = BASE_DIR / "logs/main"
+    send_logs = CONFIG["send_logs"]
     match log_dir:
         case "main":
             dir_path = BASE_DIR / "logs/main"
@@ -243,9 +234,61 @@ def log_json(
     with open(log_file, "a", encoding="utf-8") as f:
         f.write(json.dumps(log_entry, ensure_ascii=False) + "\n")
 
-    if SEND_LOGS and log_dir == 'main':
-    # if SEND_LOGS and log_dir == 'main' and level == 'error':
+    if send_logs and log_dir == 'main':
+    # if send_logs and log_dir == 'main' and level == 'error':
         send_bot_message(message)
     
     if SHOW_LOGS:
         print(f"[{level.upper()}] {message}")
+
+def extract_section(container) -> List[str]:
+    if not container:
+        return []
+    results = set()
+
+    elements = container.find_all(string=True)
+    for el in elements:
+        raw_text = el.get_text(strip=True)
+        if raw_text and any(raw_text.startswith(b) for b in BULLET_CHARS):
+            cleaned = raw_text.lstrip("".join(BULLET_CHARS)).replace("\xa0", " ")
+            cleaned = " ".join(cleaned.split())  # normalize spaces
+            if cleaned:
+                results.add(cleaned)
+    
+    uls = container.find_all("ul")
+    for ul in uls:
+        lis = ul.find_all("li")
+        for li in lis:
+            text = li.get_text(" ", strip=True)
+            if text:
+                results.add(text)
+    return list(results)
+
+def create_job_folder(folder_name: str, file_name: str, text_content: str, csv_content: list):
+    text_file_name = f"{file_name}.txt"
+    csv_file_name = f"{file_name}.csv"
+    folder_path =  os.path.join("datas", folder_name)
+    os.makedirs(folder_path, exist_ok=True)
+
+    # Force permission (rwxrwxr-x = 775)
+    os.chmod(folder_path, 0o775)
+
+    text_file_path = os.path.join(folder_path, text_file_name)
+    csv_file_path = os.path.join(folder_path, csv_file_name)
+
+    # create text file
+    save_to_textfile(text_file_path, text_content)
+    # create csv file
+    df = pd.DataFrame(csv_content)
+    df.to_csv(csv_file_path, sep=';', index=False)
+
+def check_if_redirected(driver, correct_url) -> str | None:
+    webpage_url = driver.current_url
+    if not correct_url in webpage_url:
+        return webpage_url
+    return None
+    
+
+def create_json_file(data, file_name):
+    with open(f"{file_name}.json", "w") as file:
+        json.dump(data, file, indent=4)

@@ -1,0 +1,38 @@
+{
+  "job_title": "Senior Software Engineer – Ledger & Bank Reconciliation (.NET/React)",
+  "skills": [
+    ".net",
+    "c#",
+    "claude code",
+    "postgresql",
+    "react",
+    "sql",
+    "typescript"
+  ],
+  "descriptions": [
+    "SQL Server and experience working with DBA-reviewed database changes.",
+    "Use Claude Code or equivalent AI coding agents daily to plan, build, debug, and test, while remaining accountable for code quality and correctness.",
+    "Own the platform’s architecture, implementation, testing, and delivery.",
+    "Ensure monetary accuracy and reliable processing under retries, concurrent transactions, delayed events, and partial failures.",
+    "Strong testing skills covering financial calculations, duplicate processing, matching accuracy, integration failures, and recovery.",
+    "Working knowledge of double-entry accounting, ledgers, subledgers, settlement, and general ledger integration.",
+    "Lead parallel validation against the existing reconciliation process and support cutover.",
+    "Demonstrated production ownership of reconciliation or transaction-matching systems, including one-to-many and many-to-many matching, configurable rules, and exception handling.",
+    "Build configurable one-to-one, one-to-many, and many-to-many matching across bank, payment, and ledger records, including aggregation, rule sequencing, and rule groups.",
+    "Experience with event-driven systems, message queues, transactional outbox patterns, and replayable processing.",
+    "Generate journal entries and integrate reconciliation results with accounting systems.",
+    "Strong understanding of idempotency, immutability, auditability, concurrency, decimal precision, and rounding.",
+    "Experience integrating bank or payment data, including statement files, ACH, returns, and reversals.",
+    "Senior-level engineering experience with independent ownership of complex backend systems; ideally 3–5+ years building financial applications.",
+    "Develop React-based tools for investigating discrepancies, reviewing exceptions, and applying manual matches with a complete audit trail.",
+    "Strong PostgreSQL skills covering schema design, transactions, isolation levels, locking, constraints, indexing, and exact numeric types.",
+    "Maintain ledger integrity through immutable records, controlled corrections, accurate balances, and traceable transaction histories.",
+    "Ability to set technical direction, mentor engineers, and translate Treasury and Accounting requirements into reliable services.",
+    "Strong C#/.NET, React, TypeScript, and PostgreSQL experience.",
+    "Fluent daily use of AI coding agents, including reviewing, debugging, and testing generated code.",
+    "Experience replacing a vendor or ERP reconciliation process, including historical data migration, parallel runs, and cutover.",
+    "High-volume payments, bill pay, or FBO account experience.",
+    "Production AI/LLM features, particularly for exception classification, match suggestions, or financial document processing.",
+    "Build reliable bank and payment integrations, including BAI2 or similar statement formats, ACH data, returns, and reversals."
+  ]
+}

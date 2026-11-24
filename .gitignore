@@ -13,3 +13,5 @@ logs/
 screenshots/
 .daily_job*
 .env
+
+.scripts

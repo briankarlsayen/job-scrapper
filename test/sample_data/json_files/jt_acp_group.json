@@ -1,0 +1,41 @@
+{
+  "job_title": "Technical Lead / Full Stack Developer (React / NestJS) – Remote",
+  "skills": [
+    "aws",
+    "ci/cd",
+    "github",
+    "nest.js",
+    "node.js",
+    "postgresql",
+    "react",
+    "rest api",
+    "typescript"
+  ],
+  "descriptions": [
+    "Coordinate technical issue resolution during SIT, UAT and production.",
+    "Demonstrated experience leading technical tasks or guiding developers.",
+    "Must have their own reliable laptop or desktop computer suitable for full stack development, preferably with at least 16 GB RAM.",
+    "Oversee frontend, backend and database integration.",
+    "Must communicate effectively through Microsoft Teams and provide timely updates.",
+    "Must comply with project data security and confidentiality requirements.",
+    "Strong analytical, communication and problem-solving skills.",
+    "Must be available for agreed meetings and project coordination during Singapore/Philippines business hours.",
+    "Must have reasonable backup arrangements for internet or power disruptions.",
+    "Troubleshoot complex application defects and business logic issues.",
+    "Provide technical guidance and hands-on development support.",
+    "Review system requirements and recommend technical solutions.",
+    "Experience with PostgreSQL and REST API development.",
+    "Must have a quiet, dedicated workspace free from frequent interruptions and distractions.",
+    "Understanding of software architecture, security and integration.",
+    "Minimum 3 years of relevant software development experience.",
+    "Review APIs, database designs and system performance.",
+    "Provide development effort estimates for enhancements.",
+    "Strong proficiency in React, TypeScript, Node.js and NestJS.",
+    "Review code and maintain software development standards.",
+    "Guide developers in debugging and technical implementation.",
+    "Knowledge of AWS, GitHub Actions and CI/CD processes.",
+    "Support deployments, documentation and knowledge transfer.",
+    "Ability to independently investigate and resolve complex application issues.",
+    "Must have stable, high-speed internet, preferably 50 Mbps or faster."
+  ]
+}

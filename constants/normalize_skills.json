@@ -32,5 +32,6 @@
   "redis": ["redis", "redisdb"],
   "cassandra": ["cassandra", "cassandradb"],
   "spring framework": ["spring", "spring framework"],
-  "graphql": ["graphql", "graph ql", "graphql api"]
+  "graphql": ["graphql", "graph ql", "graphql api"],
+  "copilot": ["copilot", "co-pilot"]
 }

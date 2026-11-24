@@ -1,0 +1,42 @@
+{
+  "job_title": "Senior Full Stack Software Engineer (Remote)",
+  "skills": [
+    "graphql",
+    "node.js",
+    "nosql",
+    "oauth",
+    "playwright",
+    "react",
+    "react testing library",
+    "rest api",
+    "sql",
+    "typescript"
+  ],
+  "descriptions": [
+    "Contribute to a healthy review culture through constructive feedback, pairing, and knowledge sharing.",
+    "Minimum of 5 years of professional software engineering experience, including ownership of production systems.",
+    "Bachelor’s degree in computer science or related field.",
+    "Instrument applications with metrics, logs, and traces; contribute to effective alerting, dashboards, and runbooks.",
+    "Ability to collaborate in a cross-functional, fast-paced environment.",
+    "Write concise design docs and tickets that enable shared understanding and predictable delivery.",
+    "Develop front-end interfaces using React or similar frameworks, ensuring accessibility, responsiveness, and high performance.",
+    "Design and build modern eCommerce services as part of a scalable, secure, and AI-driven platform.",
+    "Strong problem-solving and systems-thinking abilities.",
+    "Partner effectively with cross-functional stakeholders; communicate tradeoffs, risks, and timelines with clarity.",
+    "Strong customer and product empathy.",
+    "Own the entire software delivery lifecycle, including technical design, coding, code review, automated testing, deployment, and documentation.",
+    "Participate in an on-call rotation and lead post-incident reviews to implement sustainable improvements.",
+    "Solid foundation in web fundamentals: HTTP, caching, cookies, security headers/CSP, OAuth/OIDC, secure coding.",
+    "Clear verbal and written communication skills.",
+    "Experience designing and implementing APIs, asynchronous patterns, and scalable back-end services.",
+    "High ownership mentality, accountability for outcomes, and continuous learning mindset.",
+    "Hands-on experience with Node.js, React, and TypeScript, including component architecture, state management, data-fetching patterns, forms, accessibility, profiling, and testing (e.g., React Testing Library, Playwright).",
+    "Build and maintain RESTful APIs and microservices with scalability, maintainability, and reliability in mind.",
+    "Demonstrated ability to ship reliable, observable, maintainable software and collaborate with Product and Design teams.",
+    "Design and optimize SQL and NoSQL database schemas, queries, and performance.",
+    "Design with security and privacy in mind (input validation, authN/authZ, performance budgets).",
+    "Implement and maintain APIs and services (REST/GraphQL), data models, and background workers with robust error handling.",
+    "Write clean, maintainable, well-tested code (unit, integration, end-to-end) aligned with engineering standards.",
+    "Strong experience with SQL and NoSQL database design, migrations, and performance optimization."
+  ]
+}

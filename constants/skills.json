@@ -94,6 +94,7 @@
     "OAuth",
     "OAuth2",
     "webhooks",
+    "Web Sockets",
     "JWT",
     "Rabbit MQ",
     "JUnit",
@@ -106,7 +107,13 @@
     "Karma",
     "gRPC",
     "Airbyte",
-    "tRPC"
+    "tRPC",
+    "React Testing Library",
+    "Playwright",
+    "Selenium",
+    "Browserstack",
+    "Applitools",
+    "MuleSoft"
   ],
   "JavaScript Libraries": [
     "jQuery",
@@ -205,7 +212,10 @@
     "Airflow",
     "VPS",
     "Firebase",
-    "Bitbucket"
+    "Bitbucket",
+    "Huawei cloud",
+    "AliCloud",
+    "HashiCorp"
   ],
   "Data Science & ML": [
     "Machine Learning",
@@ -249,6 +259,7 @@
     "AutoML",
     "LlamaIndex",
     "Copilot",
+    "Co-Pilot",
     "Cursor",
     "Zapier",
     "Claude Code",
@@ -295,7 +306,9 @@
     "IntelliJ",
     "XCode",
     "VsCode",
-    "Bash"
+    "Bash",
+    "Blockchain",
+    "Crypto"
   ],
   "Analytics": [
     "Google Analytics",
@@ -382,6 +395,8 @@
     "NetSuite",
     "QuickBooks",
     "HubSpot",
-    "Salesforce"
+    "Salesforce",
+    "Boomi",
+    "Workato"
   ]
 }

@@ -1,0 +1,37 @@
+{
+  "job_title": "Platform Engineer | remote, dayshift",
+  "skills": [
+    "azure",
+    "boomi",
+    "c#",
+    "ci/cd",
+    "git",
+    "javascript",
+    "logic apps",
+    "mulesoft",
+    "python",
+    "webhook",
+    "workato"
+  ],
+  "descriptions": [
+    "Programming or scripting proficiency (e.g. Python, JavaScript, C#) sufficient to build and extend integrations",
+    "3 to 5 years relevant experience",
+    "Apply version control and CI/CD practices to integration and platform code, ensuring changes are tested, reviewed, and deployed safely",
+    "Design, build, and maintain system integrations across the organization's technology environment via APIs, webhooks, and integration platforms",
+    "Experienced with Azure or another major cloud platform, comfortable operating and troubleshooting cloud-hosted services",
+    "Solid understanding of APIs, webhooks, and common integration patterns",
+    "Own and extend Workato (or equivalent iPaaS) automations, ensuring reliable, well-monitored data flow between systems",
+    "Collaborate with stakeholders across the organization's technology and business teams to translate requirements into practical solutions",
+    "Exposure to API management, monitoring/observability, or security/identity is an advantage, not a requirement",
+    "Experience contributing to solution architecture or technical design for integration or platform work",
+    "Working AI literacy - comfortable using AI-assisted tools to support development and problem-solving",
+    "Apply AI tools and literacy to improve integration development, troubleshooting, and day-to-day platform engineering work",
+    "Develop and maintain Azure-based cloud infrastructure and services supporting the organization's integration and platform environment",
+    "Contribute to solution architecture and technical design for new integrations and platform capabilities",
+    "Write and maintain scripts and small applications to extend integration capability where off-the-shelf connectors fall short",
+    "Support API management and, where relevant, monitoring/observability and security/identity configuration across integrated systems",
+    "Practical experience with version control (e.g. Git) and CI/CD pipelines",
+    "A strong, practical problem solver who is a self-starter, communicates well, and can work independently with a delivery focus",
+    "Hands-on experience with Workato or a comparable integration/iPaaS platform (e.g. MuleSoft, Boomi, Azure Logic Apps) - Workato experience preferred but not essential"
+  ]
+}

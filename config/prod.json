@@ -1,0 +1,7 @@
+{
+  "env": "prod",
+  "show_logs": false,
+  "limit_jobs": false,
+  "job_limit": 0,
+  "send_logs": true
+}

@@ -38,6 +38,12 @@ sudo apt install chromium-browser chromium-chromedriver -y
 python main.py
 ```
 
+- to run prod
+
+```
+python main.py --env prod
+```
+
 ### Using python env
 
 1. On terminal activate python env
@@ -64,39 +70,23 @@ source /[env folder name]/bin/activate
 
 ```
 
+### Running test script
+
+- uses pytest library
+- access your python env source
+- run this to test with logs
+
+```
+pytest -s
+```
+
+-run this to elaborate errors
+
+```
+pytest -W error
+
+```
+
 ### Testing
 
 - when testing check the comments that has --- TESTING ---
-
-### TODOS
-
-```
-TIPS:
-
-- to get skills I need data from others: ask skills from others, get skills from resume, etc
-
-BUGS
-[ ] C not listed when C, C++ exist
-[ ] Git not listed when Git/Github
-
-ENCHANCEMENT
-
-[ ] raspi transfer
---- [x] run script, fix dependencies
---- [ ] run as cronjob
---- [ ] handle missed jobs
-[ ] data analysis, research on how to make sense of data(need to scrape longer first ---> 01-2026 task )
-[x] improve logs
---- [x] delete old logs --- <14days
---- [x] delete old data --- <30days
---- [x] delete screenshots --- <14days
---- [x] convert to json, add types (INFO, WARNING, ERROR)
---- [x] create logs/main, store logs on the main.py
-[x] handle errors
---- [x] setup a system on sending errors (email, sms)
-[ ] merge databases functionality
-[ ] create a test file, for improvement checking
-[ ] employment type(full time, contract, part time)
-[ ] salary(if range then max/min)
-[ ] work arrangement(remote, onsite, hybrid)
-```
