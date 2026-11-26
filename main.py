@@ -11,6 +11,8 @@ from pathlib import Path
 from utils.scrap_old_logs import scrap_old_logs
 from config import INPUT_SKILLS
 import shutil
+from utils.get_env import get_env
+
 
 today = date.today()
 formatted_date = today.strftime("%Y_%m_%d")
@@ -42,6 +44,7 @@ def archive_old_data():
         print(f"Source folder does not exist: {folder_path}")
 
 def process_script() -> bool:
+    CONFIG = get_env()
     is_processed = False
     for script in scraper_scripts:
         success = False
@@ -50,7 +53,7 @@ def process_script() -> bool:
             log_json(log_dir='main', level='info', message=f"Running {script} | attempt {attempt}/3")
             try:
                 subprocess.run(
-                    ["python", script],
+                    ["python", script, "--env", CONFIG['env']],
                     check=True,
                     capture_output=True,
                     text=True

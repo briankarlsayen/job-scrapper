@@ -125,7 +125,7 @@ def process_job_scrape(driver, reload=False):
 
         if CONFIG["env"] == "dev":
             job_cards = get_job_cards(wait)[0:CONFIG["job_limit"]]
-        else: 
+        else:
             job_cards = get_job_cards(wait)
 
         if not job_cards:
