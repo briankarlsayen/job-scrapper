@@ -10,8 +10,6 @@ JOB = "main.py"
 
 LOCK_FILE = "/tmp/daily_job.lock"
 LOG_FILE = os.path.join(BASE_DIR, "logger.log")
-now = datetime.now().time()
-today = datetime.now().strftime("%Y-%m-%d")
 
 LAST_RUN = "last_run.txt"
 CONFIG, TRIGGER = get_env()
@@ -50,6 +48,7 @@ def should_run_today(last_run_file: str) -> bool:
     return True
 
 def mark_job_done():
+    today = datetime.now().strftime("%Y-%m-%d")
     with open(LAST_RUN, "w") as f:
         f.write(today)
 
@@ -61,6 +60,7 @@ def clear_log_file(file_path: str):
         pass
 
 def main():
+    now = datetime.now().time()
     clear_log_file(LOG_FILE)
     log_json(log_dir='main', level='info', message=f"Script triggered by: {TRIGGER.upper()}")
     log(f"Script triggered by: {TRIGGER.upper()}", LOG_FILE)
