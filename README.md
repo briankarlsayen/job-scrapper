@@ -66,7 +66,7 @@ source /[env folder name]/bin/activate
 - handle missed jobs, run after 60 sec on startup
 
 ```
-@reboot /bin/bash -c "sleep 60 && cd /[main folder path]/ && source [python env folder path]/bin/activate && python job_scheduler.py --reboot"
+@reboot /bin/bash -c "sleep 60 && cd /[main folder path]/ && source [python env folder path]/bin/activate && python job_scheduler.py --triger reload --env prod"
 
 ```
 

@@ -8,4 +8,4 @@ class EnvConfig(TypedDict):
     send_logs: bool
     show_browser: bool
 
-TriggerConfig = Literal["manual", "cron", "reboot"]
+TriggerConfig = Literal["manual", "cron", "reload"]
