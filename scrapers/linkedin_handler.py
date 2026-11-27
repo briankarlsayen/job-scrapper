@@ -14,9 +14,9 @@ from selenium.webdriver.common.action_chains import ActionChains
 from selenium.common.exceptions import NoSuchElementException
 from rich.progress import (
     Progress,
-    SpinnerColumn,
     BarColumn,
     TextColumn,
+    SpinnerColumn,
     TimeElapsedColumn,
     TimeRemainingColumn,
 )
@@ -28,12 +28,12 @@ from utils.create_test_file import create_html_test_file
 
 LOG_DIR = 'linkedin'
 BASE_URL = f"https://www.linkedin.com/jobs/search?keywords=Software%20Engineer&location=Philippines&geoId=103121230&f_TPR=r86400&f_WT=3%2C2&position=1"
-CONFIG = get_env()
+CONFIG, _ = get_env()
 separator = SEPARATOR
 wait_time = 30
 today = date.today()
 formatted_date = today.strftime("%Y_%m_%d")
-driver = webdriver_config()
+driver = webdriver_config(CONFIG['show_browser'])
 
 log_json(log_dir=LOG_DIR, level='info', message=f"Start")
 

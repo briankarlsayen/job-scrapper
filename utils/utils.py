@@ -1,19 +1,14 @@
 from typing import List, Literal
-import spacy
+import spacy, json, re, sys, os, pandas as pd
 from spacy.matcher import PhraseMatcher
-import json
-import re
 from pathlib import Path
-import sys
 from datetime import datetime
-import os
-from config import BASE_DIR, SHOW_LOGS, SEND_LOGS
+from config import BASE_DIR
 from utils.telegram_bot import send_bot_message
 from constants.constant import BULLET_CHARS
-import pandas as pd
 from utils.get_env import get_env
 
-CONFIG = get_env()
+CONFIG, _ = get_env()
 
 def separate_pascal_case(paragraph: str, exclude_words: list[str]) -> str:
     excluded = {word.lower() for word in exclude_words}
@@ -238,7 +233,7 @@ def log_json(
     # if send_logs and log_dir == 'main' and level == 'error':
         send_bot_message(message)
     
-    if SHOW_LOGS:
+    if CONFIG['show_logs']:
         print(f"[{level.upper()}] {message}")
 
 def extract_section(container) -> List[str]:

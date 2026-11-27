@@ -3,5 +3,6 @@
   "show_logs": false,
   "limit_jobs": false,
   "job_limit": 0,
-  "send_logs": true
+  "send_logs": true,
+  "show_browser": false
 }

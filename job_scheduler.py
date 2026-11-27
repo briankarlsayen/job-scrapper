@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-import fcntl
-import os
+import fcntl, os, sys, subprocess
 from datetime import datetime, time
-import sys
-import subprocess
 from utils.utils import log, log_json
+from utils.get_env import get_env
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 FLAG_DIR = BASE_DIR
@@ -16,6 +14,7 @@ now = datetime.now().time()
 today = datetime.now().strftime("%Y-%m-%d")
 
 LAST_RUN = "last_run.txt"
+CONFIG, TRIGGER = get_env()
 
 def acquire_lock():
     lock_fd = open(LOCK_FILE, "w")
@@ -55,19 +54,18 @@ def mark_job_done():
         f.write(today)
 
 def run_job():
-    subprocess.run(["python", JOB])
+    subprocess.run(["python", JOB, "--env", CONFIG['env']],)
 
 def clear_log_file(file_path: str):
     with open(file_path, "w"):
         pass
 
 def main():
-    trigger = detect_trigger_source()
     clear_log_file(LOG_FILE)
-    log_json(log_dir='main', level='info', message=f"Script triggered by: {trigger}")
-    log(f"Script triggered by: {trigger}", LOG_FILE)
+    log_json(log_dir='main', level='info', message=f"Script triggered by: {TRIGGER.upper()}")
+    log(f"Script triggered by: {TRIGGER.upper()}", LOG_FILE)
 
-    if trigger == "REBOOT" and now < time(14,0):
+    if TRIGGER.upper() == "RELOAD" and now < time(14,0):
         log_json(log_dir='main', level='info', message=f"Script stopped, it's not time yet")
         return
 

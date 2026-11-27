@@ -1,7 +1,8 @@
 {
   "env": "dev",
-  "show_logs": false,
+  "show_logs": true,
   "limit_jobs": true,
   "job_limit": 5,
-  "send_logs": false
+  "send_logs": false,
+  "show_browser": true
 }

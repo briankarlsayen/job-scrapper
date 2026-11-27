@@ -17,14 +17,14 @@ from utils.create_test_file import create_html_test_file
 
 LOG_DIR = 'jobstreet'
 BASE_URL = "https://ph.jobstreet.com/web-developer-jobs?daterange=1&pos=1&salaryrange=70000-&salarytype=monthly&workarrangement=2%2C3&page="
-CONFIG = get_env()
+CONFIG, _ = get_env()
 PAGE_LIMIT = 10
 separator = SEPARATOR
 wait_time = 30
 page_item_count = 25
 today = date.today()
 formatted_date = today.strftime("%Y_%m_%d")
-driver = webdriver_config()
+driver = webdriver_config(CONFIG['show_browser'])
 
 log_json(log_dir=LOG_DIR, level='info', message=f"Start")
 

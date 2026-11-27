@@ -1,13 +1,17 @@
-import argparse
-import json
-from typings.main import EnvConfig 
+import argparse, json
+from typings.main import EnvConfig, TriggerConfig
 
-def get_env() -> EnvConfig:
+def get_env() -> tuple[EnvConfig, TriggerConfig]:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--env",
         choices=["dev", "prod"],
         default="dev"
+    )
+    parser.add_argument(
+        "--trigger",
+        choices=["cron", "reload", "manual"],
+        default="manual"
     )
 
     args = parser.parse_args()
@@ -15,4 +19,4 @@ def get_env() -> EnvConfig:
     with open(f"config/{args.env}.json") as f:
         config = json.load(f)
 
-    return config
+    return config, args.trigger

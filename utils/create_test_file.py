@@ -1,6 +1,5 @@
-import sys
+import sys, time
 from utils.get_web_source import get_web_source
-import time
 
 def create_html_test_file(driver, job_card_details, job_title_text="Developer"):
     print(f'Processing {job_card_details["title_text"]}')

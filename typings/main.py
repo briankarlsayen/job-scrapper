@@ -6,3 +6,6 @@ class EnvConfig(TypedDict):
     limit_jobs: bool
     job_limit: int
     send_logs: bool
+    show_browser: bool
+
+TriggerConfig = Literal["manual", "cron", "reboot"]
