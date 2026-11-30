@@ -2,8 +2,9 @@ from bs4 import BeautifulSoup
 from utils.utils import skill_extraction, extract_section
 from typing import List, Tuple
 import re
+from typings.main import OtherJobDetails
 
-def get_ln_requirement_list(page_source, title_text)-> Tuple[List[str], List[str]]:
+def get_ln_requirement_list(page_source, title_text)-> Tuple[List[str], List[str], OtherJobDetails]:
     soup = BeautifulSoup(page_source, "html.parser")    
     criteria = soup.select("li.description__job-criteria-item")
     seniority = None
@@ -19,6 +20,8 @@ def get_ln_requirement_list(page_source, title_text)-> Tuple[List[str], List[str
             if value:
                 employment_type = None if value.get_text(strip=True) == "Not Applicable" else value.get_text(strip=True)
     job_description = soup.select_one("div.show-more-less-html__markup")
+    if not job_description:
+        return [], [], { "work_setup": None, "yoe": None, "seniority": None, "employment_type": None, }
     text = job_description.get_text(" ", strip=True).lower()
     # normalize
     text = (text.replace("–", "-").replace("—", "-"))
@@ -39,7 +42,7 @@ def get_ln_requirement_list(page_source, title_text)-> Tuple[List[str], List[str
     )
     years_experience = int(match.group(1)) if match else None
     if not job_description:
-        return []
+        return [], [], { "work_setup": None, "yoe": None, "seniority": None, "employment_type": None, }
     descriptions = extract_section(job_description)
     other_job_details = {
         "work_setup": work_setup,

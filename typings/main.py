@@ -9,3 +9,9 @@ class EnvConfig(TypedDict):
     show_browser: bool
 
 TriggerConfig = Literal["manual", "cron", "reload"]
+
+class OtherJobDetails(TypedDict):
+    work_setup: str | None
+    yoe: int | None
+    seniority: str | None
+    employment_type: str | None

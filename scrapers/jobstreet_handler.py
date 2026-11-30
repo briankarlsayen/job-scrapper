@@ -44,13 +44,6 @@ def open_browser(driver, reload, url):
         message = str(e).split("\n")[0]
         raise Exception(f"UnexpectedError: {message}")
 
-def safe_find_element(parent, by: By, value: str):
-    try:
-        return parent.find_element(by, value)
-    # except NoSuchElementException:
-    except:
-        return None
-
 def get_job_cards(wait):
     try:
         return wait.until(EC.presence_of_all_elements_located((By.TAG_NAME, "article")))

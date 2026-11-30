@@ -4,11 +4,11 @@ sys.path.append(os.path.abspath("."))
 
 from datetime import datetime, date
 from constants.constant import SEPARATOR
-from utils.utils import save_screenshot, log_json, create_job_folder, check_if_redirected, format_time
+from utils.utils import save_screenshot, log_json, create_job_folder, format_time
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
-from selenium.common.exceptions import NoSuchElementException, TimeoutException, WebDriverException, ElementClickInterceptedException, ElementNotInteractableException, NoSuchElementException
+from selenium.common.exceptions import NoSuchElementException, TimeoutException, WebDriverException, ElementClickInterceptedException, ElementNotInteractableException
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.common.exceptions import NoSuchElementException
@@ -24,6 +24,7 @@ from utils.get_requirement_list import get_ln_requirement_list
 from utils.get_job_card import get_job_card_linkedin
 from utils.get_env import get_env
 from utils.webdriver_config import webdriver_config
+from utils.get_elements import safe_find_element, safe_find_elements
 from utils.create_test_file import create_html_test_file
 
 LOG_DIR = 'linkedin'
@@ -36,12 +37,6 @@ formatted_date = today.strftime("%Y_%m_%d")
 driver = webdriver_config(CONFIG['show_browser'])
 
 log_json(log_dir=LOG_DIR, level='info', message=f"Start")
-
-def safe_find_element(parent, by: By, value: str):
-    try:
-        return parent.find_element(by, value)
-    except NoSuchElementException:
-        return None
     
 def is_loading_shown(driver) -> bool:
     loader_element = safe_find_element(driver, By.CSS_SELECTOR, ".loader.loader--show")
@@ -66,6 +61,33 @@ def is_see_more_jobs_button_shown(driver) -> bool:
     if viewed_all_element.is_displayed():
         return True
     return False
+
+def is_all_jobs_viewed(driver) -> bool:
+    elements = safe_find_elements(driver, By.XPATH, "//*[contains(text(), \"You've viewed all jobs\")]")
+
+    return any(
+        driver.execute_script("""
+            const rect = arguments[0].getBoundingClientRect();
+            return rect.top < window.innerHeight && rect.bottom > 0;
+        """, element)
+        for element in elements
+    )
+
+# def is_all_jobs_viewed(driver) -> bool:
+    # return False
+
+    viewed_all_element = safe_find_element(driver, By.XPATH, "//p[contains(text(), \"You've viewed all jobs\")]")
+    return viewed_all_element.is_displayed() if viewed_all_element else False
+
+    viewed_all_element = safe_find_element(driver, By.CLASS_NAME, "see-more-jobs__viewed-all")
+    if not viewed_all_element:
+        print('ola')
+        return False
+    if viewed_all_element.is_displayed():
+        print('oley')
+        return True
+    return False
+
 
 def safe_click(element, retries=3, delay=2):
     for _ in range(retries):
@@ -139,7 +161,7 @@ def load_all_jobs(driver):
             break
 
         close_modal_shown = False
-        if is_see_more_jobs_button_shown(driver):
+        if is_see_more_jobs_button_shown(driver) or is_all_jobs_viewed(driver):
             success = True
             break
 
@@ -170,6 +192,10 @@ def load_all_jobs(driver):
                     print('Found see more jobs button')
                     found_end = True
                     time.sleep(30) # wait for loading to stop
+                    break
+                elif is_all_jobs_viewed(driver):
+                    print("You've viewed all jobs for this search")
+                    found_end = True
                     break
                 elif is_loading_shown(driver):
                     loading_shown = True
@@ -249,6 +275,9 @@ def process_job_cards(job_cards):
         for job in job_cards:
             time.sleep(random.uniform(0.5, 1.5))
             job_card_details = get_job_card_linkedin(job)
+            if not job_card_details['title_text']:
+                no_jd += 1
+                continue
 
             if job_card_details['raw_link'] in seen_links:
                 duplicates +=1

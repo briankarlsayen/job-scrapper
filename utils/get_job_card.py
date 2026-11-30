@@ -1,18 +1,6 @@
 
-from selenium.common.exceptions import NoSuchElementException, NoSuchElementException
 from selenium.webdriver.common.by import By
-
-def safe_find_element(parent, by: By, value: str):
-    try:
-        return parent.find_element(by, value)
-    except NoSuchElementException:
-        return None
-    
-def safe_find_elements(parent, by: By, value: str):
-    try:
-        return parent.find_elements(by, value)
-    except NoSuchElementException:
-        return None
+from utils.get_elements import safe_find_element
 
 def get_job_card_linkedin(job):
     title_tag = safe_find_element(job, By.CSS_SELECTOR, "h3.base-search-card__title")
