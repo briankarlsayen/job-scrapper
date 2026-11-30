@@ -73,22 +73,6 @@ def is_all_jobs_viewed(driver) -> bool:
         for element in elements
     )
 
-# def is_all_jobs_viewed(driver) -> bool:
-    # return False
-
-    viewed_all_element = safe_find_element(driver, By.XPATH, "//p[contains(text(), \"You've viewed all jobs\")]")
-    return viewed_all_element.is_displayed() if viewed_all_element else False
-
-    viewed_all_element = safe_find_element(driver, By.CLASS_NAME, "see-more-jobs__viewed-all")
-    if not viewed_all_element:
-        print('ola')
-        return False
-    if viewed_all_element.is_displayed():
-        print('oley')
-        return True
-    return False
-
-
 def safe_click(element, retries=3, delay=2):
     for _ in range(retries):
         try:
@@ -148,27 +132,26 @@ def close_modal(driver) -> bool:
             log_json(log_dir=LOG_DIR, level='warning', message="Succesfully closed modal")
         return True
 
-def load_all_jobs(driver):
+def load_all_jobs(driver, timeout=3000):
+    start_time = time.monotonic()
     found_end = CONFIG['limit_jobs']
     loading_shown = False
     loading_retry = 3
     success = False
     close_modal_shown = False
+    is_timeout = False
 
-    while True:
+    while not is_timeout:
         if not close_modal(driver):
-            success = False
-            break
+            return False
 
         close_modal_shown = False
         if is_see_more_jobs_button_shown(driver) or is_all_jobs_viewed(driver):
-            success = True
-            break
+            return True
 
         if loading_shown:
             if loading_retry <= 0:
-                found_end = True
-                break
+                return True
             elif is_loading_shown(driver):
                 loading_retry -= 1
             else:
@@ -179,7 +162,7 @@ def load_all_jobs(driver):
         for _ in range(10):
             time.sleep(1)
             print('Start scrolling')
-            if found_end or loading_shown or close_modal_shown:
+            if found_end or loading_shown or close_modal_shown or is_timeout:
                 break
             for _ in range(30):
                 print('Scrolling...')
@@ -202,15 +185,14 @@ def load_all_jobs(driver):
                     print('Found loading')
                     time.sleep(5) # wait for loading to stop
                     break
-
+                elif time.monotonic() - start_time >= timeout:
+                    is_timeout = True
+                    break
                 loading_shown = False
                 loading_retry = 3
             time.sleep(2)
 
-        if found_end:
-            success = True
-            break
-    
+    log_json('linkedin', level='warning', message=f'Load all jobs timeout at {timeout} seconds')
     return success
 
 def open_browser(driver, reload, url):
